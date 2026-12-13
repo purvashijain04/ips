@@ -5,8 +5,9 @@ from flask import Flask, render_template, request, jsonify, send_file
 import train_model as tm
 
 BASE = tm.BASE
-DB = os.path.join(BASE, "database.db")
-UPLOAD = os.path.join(BASE, "dataset", "uploaded.csv")
+ON_VERCEL = bool(os.environ.get("VERCEL"))
+DB = "/tmp/database.db" if ON_VERCEL else os.path.join(BASE, "database.db")
+UPLOAD = "/tmp/uploaded.csv" if ON_VERCEL else os.path.join(BASE, "dataset", "uploaded.csv")
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 CACHE = {}
