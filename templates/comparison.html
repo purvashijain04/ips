@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Compare{% endblock %}{% block content %}
+<div class="page-head"><div class="wrap"><h1>Village Comparison</h1><p>Select 2 to 5 villages to compare access side by side.</p></div></div>
+<div class="wrap pull" style="padding-bottom:60px"><div class="card"><div class="layout"><div><label>Choose villages (hold Ctrl / Cmd to select several)</label><select id="vs" multiple size="9"></select></div>
+<div><p style="color:var(--muted)">Compare distance, population, facilities, doctors, predicted travel time and category.</p><button class="btn" id="go"><span class="spin"></span><i class="bi bi-columns-gap"></i> Compare</button> <button class="btn alt" id="rnd">Pick random villages</button></div></div></div>
+<div id="out" hidden><div class="grid g2" style="margin-top:20px"><div class="card"><h3>Predicted travel time</h3><div class="chart-box"><canvas id="ct"></canvas></div></div><div class="card"><h3>Distance &amp; facilities</h3><div class="chart-box"><canvas id="cd"></canvas></div></div></div>
+<div class="card" style="margin-top:20px"><div class="scroll"><table id="tb"></table></div></div></div></div>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/comparison.js') }}"></script>{% endblock %}

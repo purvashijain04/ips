@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% block title %}Home{% endblock %}{% block content %}
+<section class="hero"><div class="wrap"><div><span class="tag"><i class="bi bi-stars"></i> Multiple Linear Regression &middot; Flask &middot; Scikit-learn</span>
+<h1>Healthcare Should <em>Reach Everyone.</em></h1>
+<p>Millions of rural families travel hours to reach a doctor. RuralCare AI predicts travel time to the nearest healthcare facility and highlights villages with poor access, so decisions can be made with evidence.</p>
+<div class="cta"><a class="btn" href="{{ url_for('dashboard') }}"><i class="bi bi-speedometer2"></i> Explore Dashboard</a><a class="btn ghost" href="{{ url_for('predictor') }}"><i class="bi bi-cpu"></i> Predict Accessibility</a></div></div>
+<svg viewBox="0 0 400 320" aria-label="Healthcare illustration"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#12b5a6"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs>
+<circle cx="200" cy="160" r="140" fill="rgba(255,255,255,.07)"/><path d="M0 250 Q100 200 200 240 T400 220 V320 H0Z" fill="#0d9488" opacity=".5"/><path d="M0 280 Q120 240 220 270 T400 260 V320 H0Z" fill="#12b5a6" opacity=".6"/>
+<path d="M30 262 Q150 215 250 245 T380 228" stroke="#fff" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round" fill="none" opacity=".8"/>
+<rect x="250" y="120" width="100" height="90" rx="8" fill="#fff"/><path d="M240 122 L300 80 L360 122Z" fill="url(#g)"/><rect x="292" y="140" width="16" height="48" rx="3" fill="#12b5a6"/><rect x="276" y="156" width="48" height="16" rx="3" fill="#12b5a6"/><rect x="285" y="190" width="30" height="20" fill="#0b1f3a"/>
+<g fill="#fff"><rect x="50" y="190" width="46" height="36" rx="4"/><path d="M44 192 L73 166 L102 192Z" fill="#c9d8ea"/><rect x="110" y="200" width="36" height="28" rx="4"/><path d="M105 202 L128 182 L151 202Z" fill="#c9d8ea"/></g>
+<circle cx="200" cy="70" r="30" fill="url(#g)"/><path d="M200 86 C176 70 182 52 194 54 C198 55 200 58 200 60 C200 58 202 55 206 54 C218 52 224 70 200 86Z" fill="#fff"/>
+<path d="M120 190 Q160 120 250 150" stroke="#5eead4" stroke-width="3" stroke-dasharray="6 6" fill="none"/><circle cx="120" cy="190" r="7" fill="#f59e0b"/><circle cx="250" cy="150" r="7" fill="#5eead4"/></svg></div></section>
+<div class="wrap"><div class="stats" id="hs">
+<div class="card stat glass"><i class="bi bi-geo-alt-fill"></i><b data-k="total">0</b><span>Villages analysed (demo data)</span></div>
+<div class="card stat glass"><i class="bi bi-clock-history"></i><b data-k="avg_time" data-dec="1" data-suffix=" min">0</b><span>Avg predicted travel time</span></div>
+<div class="card stat glass"><i class="bi bi-exclamation-triangle-fill"></i><b data-k="underserved">0</b><span>Underserved villages</span></div>
+<div class="card stat glass"><i class="bi bi-bullseye"></i><b data-k="r2" data-dec="2">0</b><span>Model R&sup2; (test set)</span></div></div></div>
+<section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">The problem</span><h2>Distance is the first barrier to care</h2><p>In many villages the nearest hospital is far away, roads are poor and public transport is rare. Delays turn treatable conditions into emergencies.</p></div>
+<div class="grid g3"><div class="card hov reveal"><div class="ico"><i class="bi bi-signpost-split"></i></div><h3>Long distances</h3><p>Villages often depend on a single facility many kilometres away.</p></div>
+<div class="card hov reveal"><div class="ico"><i class="bi bi-bus-front"></i></div><h3>Weak transport</h3><p>Poor roads and few vehicles multiply travel time for patients and ambulances.</p></div>
+<div class="card hov reveal"><div class="ico"><i class="bi bi-person-heart"></i></div><h3>Few doctors</h3><p>Even nearby centres may lack doctors, so the journey can be wasted.</p></div></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow" style="color:#5eead4">How it works</span><h2>From village data to decisions</h2></div>
+<div class="grid g4 steps"><div class="step reveal"><h3>Collect</h3><p>Population, distance, facilities, doctors, roads and transport per village.</p></div><div class="step reveal"><h3>Train</h3><p>A Multiple Linear Regression model learns how each factor adds travel minutes.</p></div><div class="step reveal"><h3>Predict</h3><p>Enter a village and get estimated travel time and an accessibility category.</p></div><div class="step reveal"><h3>Act</h3><p>Get tailored recommendations and test what-if improvements.</p></div></div></div></section>
+<section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Features</span><h2>Everything in one platform</h2></div><div class="grid g3">
+{% for i,t,d,u in [('bi-speedometer2','Accessibility dashboard','Live KPIs and four interactive charts.','dashboard'),('bi-cpu','AI predictor','Travel time from the trained regression model.','predictor'),('bi-map','Interactive map','Colour-coded villages with category filters.','map_page'),('bi-graph-up-arrow','Model analysis','Real R&sup2;, MAE, RMSE and actual-vs-predicted plot.','analysis'),('bi-columns-gap','Village comparison','Compare villages side by side.','comparison'),('bi-sliders','Resource planner','Simulate new centres, roads and transport.','predictor')] %}
+<a class="card hov reveal" href="{{ url_for(u) }}"><div class="ico"><i class="bi {{ i }}"></i></div><h3>{{ t }}</h3><p style="color:var(--muted);margin:0">{{ d|safe }}</p></a>{% endfor %}</div></div></section>
+{% endblock %}{% block scripts %}<script>
+api('/api/stats').then(s=>$$('#hs b').forEach(b=>countUp(b,s[b.dataset.k],+(b.dataset.dec||0))));</script>{% endblock %}

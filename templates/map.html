@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}Map{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endblock %}{% block content %}
+<div class="page-head"><div class="wrap"><h1>Interactive Rural Healthcare Map</h1><p>Villages coloured by predicted accessibility. Click a marker for details.</p></div></div>
+<div class="wrap pull" style="padding-bottom:60px"><div class="notice"><i class="bi bi-info-circle"></i> <b>Sample locations:</b> village points and facility markers are synthetic demonstration data placed on a real base map. They are not real villages or hospitals.</div>
+<div class="card" style="margin-bottom:16px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center">
+<div class="legend"><b>Filter:</b>&nbsp; <label style="display:inline-flex;gap:6px;margin-right:12px"><input type="checkbox" style="width:auto" data-c="Good" checked><span class="dot" style="background:var(--good)"></span>Good</label>
+<label style="display:inline-flex;gap:6px;margin-right:12px"><input type="checkbox" style="width:auto" data-c="Moderate" checked><span class="dot" style="background:var(--mod)"></span>Moderate</label>
+<label style="display:inline-flex;gap:6px;margin-right:12px"><input type="checkbox" style="width:auto" data-c="Poor" checked><span class="dot" style="background:var(--poor)"></span>Poor</label>
+<label style="display:inline-flex;gap:6px"><input type="checkbox" style="width:auto" id="fac" checked><i class="bi bi-plus-square-fill" style="color:var(--navy)"></i>Demo facilities</label></div><b id="cnt"></b></div>
+<div id="map"></div></div>{% endblock %}
+{% block scripts %}<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="{{ url_for('static', filename='js/map.js') }}"></script>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}Dashboard{% endblock %}{% block content %}
+<div class="page-head"><div class="wrap"><h1>Healthcare Accessibility Dashboard</h1><p>Model-based overview of all villages in the active dataset.</p></div></div>
+<div class="wrap pull" style="padding-bottom:60px"><div class="notice" id="note" hidden><i class="bi bi-info-circle"></i> Showing <b>synthetic demonstration data</b>, not verified real-world measurements.</div>
+<div class="grid g3" id="kpis">
+{% for k,l,i in [('total','Total villages analysed','bi-geo-alt'),('avg_distance','Avg distance to facility (km)','bi-signpost'),('avg_time','Avg predicted travel time (min)','bi-clock'),('underserved','Underserved villages (&gt;'~MOD~' min)','bi-exclamation-triangle'),('facility_availability','Villages with a facility nearby (%)','bi-hospital'),('population_coverage','Population within '~MOD~' min (%)','bi-people')] %}
+<div class="card stat"><i class="bi {{ i }}"></i><b data-k="{{ k }}">0</b><span>{{ l|safe }}</span></div>{% endfor %}</div>
+<div class="grid g2" style="margin-top:20px">
+<div class="card"><h3>Population vs hospital availability</h3><div class="chart-box"><canvas id="c1"></canvas></div></div>
+<div class="card"><h3>Distance vs predicted travel time</h3><div class="chart-box"><canvas id="c2"></canvas></div></div>
+<div class="card"><h3>Accessibility comparison</h3><div class="chart-box"><canvas id="c3"></canvas></div></div>
+<div class="card"><h3>Transportation availability analysis</h3><div class="chart-box"><canvas id="c4"></canvas></div></div></div></div>
+{% endblock %}{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

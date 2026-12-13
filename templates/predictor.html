@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block title %}Predictor{% endblock %}{% block content %}
+<div class="page-head"><div class="wrap"><h1>AI Healthcare Accessibility Predictor</h1><p>Predicts travel time to the nearest facility with the trained regression model. Good &le; {{ GOOD }} min, Moderate &le; {{ MOD }} min, Poor &gt; {{ MOD }} min.</p></div></div>
+<div class="wrap pull" style="padding-bottom:60px"><div class="layout">
+<form class="card" id="pf" novalidate><h3>Village details</h3><div class="form-grid">
+<div class="full"><label>Village name</label><input name="village" maxlength="80" placeholder="e.g. Rampura"></div>
+<div><label>Population *</label><input name="population" type="number" min="1" step="1" required></div>
+<div><label>Distance to nearest hospital (km) *</label><input name="distance_km" type="number" min="0" step="0.1" required></div>
+<div><label>Healthcare facilities nearby *</label><input name="facilities_nearby" type="number" min="0" step="1" required></div>
+<div><label>Doctors available *</label><input name="doctors" type="number" min="0" step="1" required></div>
+<div><label>Road condition *</label><select name="road_condition"><option>Good</option><option selected>Average</option><option>Poor</option></select></div>
+<div><label>Transportation availability *</label><select name="transport_availability"><option>High</option><option selected>Moderate</option><option>Low</option></select></div>
+<div><label>Public transport available *</label><select name="public_transport"><option>Yes</option><option selected>No</option></select></div>
+<div><label>Avg household income <span class="opt">(optional, &#8377;/month)</span></label><input name="income" type="number" min="0" step="100"></div></div>
+<div class="cta"><button class="btn" type="submit"><span class="spin"></span><i class="bi bi-cpu"></i> Predict</button><button class="btn alt" type="button" id="ex">Fill example</button></div></form>
+<div id="res"><div class="card" style="text-align:center;color:var(--muted)"><i class="bi bi-clipboard2-pulse" style="font-size:2.5rem;color:var(--teal)"></i><p>Fill in the form to see the predicted travel time, accessibility category, key factors and recommendations.</p></div></div></div>
+<section style="padding-bottom:0"><div class="sec-head"><span class="eyebrow">Healthcare resource planner</span><h2>What if we improved access?</h2><p>Uses the details above as the baseline. These are <b>scenario simulations</b>, not guaranteed real-world outcomes.</p></div>
+<div class="layout"><div class="card"><h3>Custom scenario</h3><div class="form-grid">
+<div><label>Add healthcare facilities</label><input id="s_fac" type="number" min="0" max="10" value="0"></div><div><label>Add doctors</label><input id="s_doc" type="number" min="0" max="50" value="0"></div>
+<div><label>New distance to hospital (km)</label><input id="s_dist" type="number" min="0" step="0.1" placeholder="unchanged"></div>
+<div><label>Road condition</label><select id="s_road"><option value="">unchanged</option><option>Good</option><option>Average</option></select></div>
+<div><label>Transportation</label><select id="s_tr"><option value="">unchanged</option><option>High</option><option>Moderate</option></select></div>
+<div><label>Public transport</label><select id="s_pub"><option value="">unchanged</option><option>Yes</option></select></div></div>
+<div class="cta"><button class="btn" id="sim"><span class="spin"></span><i class="bi bi-play-circle"></i> Run simulation</button></div></div>
+<div class="card"><h3>Scenario comparison</h3><div class="chart-box"><canvas id="sc"></canvas></div><p id="simnote" style="font-size:.82rem;color:var(--muted)"></p></div></div></section></div>
+{% endblock %}{% block scripts %}<script src="{{ url_for('static', filename='js/predictor.js') }}"></script>{% endblock %}
